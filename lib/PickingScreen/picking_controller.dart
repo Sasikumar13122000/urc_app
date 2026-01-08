@@ -473,19 +473,26 @@ class PickingController extends GetxController {
         final TextEditingController searchController = TextEditingController();
 
         Get.dialog(
+
           Dialog(
+
             insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+
             child: ConstrainedBox(
+
               constraints: const BoxConstraints(maxHeight: 600),
               child: SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Column(
+
                     mainAxisSize: MainAxisSize.min,
+
                     children: [
                       // Header
                       Row(
+
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
@@ -530,31 +537,63 @@ class PickingController extends GetxController {
                             : ListView.separated(
                           itemCount: filteredList.length,
                           separatorBuilder: (_, __) => const Divider(height: 1),
-                          itemBuilder: (context, index) {
-                            final item = filteredList[index];
-                            return ListTile(
-                              title: Text(
-                                item["Material"] ?? "",
-                                style: const TextStyle(fontWeight: FontWeight.w600),
-                              ),
-                              subtitle: Text(item["Description"] ?? ""),
-                              onTap: () async {
-                                final itemCode = item["Material"] ?? "";
-                                final description = item["Description"] ?? "";
+                            itemBuilder: (context, index) {
+                              final item = filteredList[index];
 
-                                materialController.text = itemCode;
-                                itemNameController.text = description;
+                              final double stock =
+                                  double.tryParse(item["Stock"]?.toString() ?? "0") ?? 0;
 
-                                Get.back();
+                              final bool isOutOfStock = stock <= 0;
 
-                                //  Call same methods as QR scan flow
-                                updateMovementType(itemCode.trim());
-                                await fetchStorageLocations();
-                                await fetchPendingQty();
-                                await fetchWbsElements();
-                              },
-                            );
-                          },
+                              return Container(
+                                margin: const EdgeInsets.symmetric(vertical: 2),
+                                decoration: BoxDecoration(
+                                  // color: isOutOfStock
+                                  //     ? Colors.red.shade50
+                                  //     : Colors.green.shade50,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: ListTile(
+                                  title: Text(
+                                    item["Material"] ?? "",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: isOutOfStock ? Colors.red : Colors.green,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    item["Description"] ?? "",
+                                    style: TextStyle(
+                                      color: isOutOfStock ? Colors.red : Colors.green[700],
+                                    ),
+                                  ),
+                                  // trailing: Text(
+                                  //   "Stock: ${item["Stock"]}",
+                                  //   style: TextStyle(
+                                  //     fontWeight: FontWeight.bold,
+                                  //     color: isOutOfStock ? Colors.red : Colors.green,
+                                  //   ),
+                                  // ),
+                                  onTap: isOutOfStock
+                                      ? null
+                                      : () async {
+                                    final itemCode = item["Material"] ?? "";
+                                    final description = item["Description"] ?? "";
+
+                                    materialController.text = itemCode;
+                                    itemNameController.text = description;
+
+                                    Get.back();
+
+                                    updateMovementType(itemCode.trim());
+                                    await fetchStorageLocations();
+                                    await fetchPendingQty();
+                                    await fetchWbsElements();
+                                  },
+                                ),
+                              );
+                            }
+
                         ),
                       )),
                     ],
