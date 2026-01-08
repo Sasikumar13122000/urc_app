@@ -112,7 +112,7 @@ class PickingController extends GetxController {
       print("🔹 Fetching pending qty from: $url");
 
       const username = '05511';
-      const password = 'Urcsap@987654321';
+      const password = 'Urcindus@987654321';
       final basicAuth =
           'Basic ${base64Encode(utf8.encode('$username:$password'))}';
 
@@ -187,7 +187,7 @@ class PickingController extends GetxController {
 
       final headers = {
         'Authorization':
-        'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -417,7 +417,7 @@ class PickingController extends GetxController {
 
       print("SASAQRurl::$url");
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -457,7 +457,7 @@ class PickingController extends GetxController {
       print("textfield click ::$url");
 
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -688,7 +688,7 @@ class PickingController extends GetxController {
         "https://fiorip.urcc.co.in/sap/bc/integration/transcation/postreservation/postdata?sap-client=100",
       );
 
-      final basicAuth = 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}';
+      final basicAuth = 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}';
 
       final getResponse = await http.get(
         url,

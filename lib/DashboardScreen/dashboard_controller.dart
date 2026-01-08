@@ -39,7 +39,7 @@ class DashboardController extends GetxController {
 
       final headers = {
         'Authorization':
-        'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 

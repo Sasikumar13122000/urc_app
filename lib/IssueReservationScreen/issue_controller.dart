@@ -91,7 +91,7 @@ class IssueController extends GetxController {
 
       print("$url");
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -176,8 +176,7 @@ class IssueController extends GetxController {
                                             (item["Req_date"] != null && item["Req_date"].toString().length == 8)
                                                 ? DateFormat('dd-MM-yyyy').format(
                                               DateTime.parse(item["Req_date"].toString()),
-                                            )
-                                                : '-'
+                                            ) : '-'
                                         }",
 
                                       ),
@@ -292,7 +291,7 @@ class IssueController extends GetxController {
 
       final headers = {
         'Authorization':
-        'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -595,7 +594,7 @@ class IssueController extends GetxController {
       );
 
       final basicAuth =
-          'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}';
+          'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}';
 
       final getResponse = await http.get(
         url,

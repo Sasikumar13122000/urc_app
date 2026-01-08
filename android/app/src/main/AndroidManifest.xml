@@ -13,7 +13,6 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -21,10 +20,12 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
     <application
         android:label="urc_app"
         android:name="${applicationName}"
-        android:icon="@drawable/images__1_">
+        android:icon="@drawable/images__1_"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

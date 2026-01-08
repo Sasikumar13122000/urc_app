@@ -92,7 +92,7 @@ class IssueReturnController extends GetxController {
 
       print("$url");
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -261,7 +261,7 @@ class IssueReturnController extends GetxController {
           "https://fiorip.urcc.co.in/sap/bc/integration/transcation/getwbselement?sap-client=100&plant=$plant");
 
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}',
         'Content-Type': 'application/json',
       };
 
@@ -374,7 +374,7 @@ class IssueReturnController extends GetxController {
       );
 
       final basicAuth =
-          'Basic ${base64Encode(utf8.encode('05511:Urcsap@987654321'))}';
+          'Basic ${base64Encode(utf8.encode('05511:Urcindus@987654321'))}';
 
       final getResponse = await http.get(
         url,

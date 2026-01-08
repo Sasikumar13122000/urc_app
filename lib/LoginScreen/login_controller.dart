@@ -27,7 +27,7 @@ class LoginController extends GetxController {
 
       print('SASASAloginurl :${url}');
       final headers = {
-        'Authorization': 'Basic ${base64Encode(utf8.encode("05511:Urcsap@987654321"))}',
+        'Authorization': 'Basic ${base64Encode(utf8.encode("05511:Urcindus@987654321"))}',
         // 'Authorization': 'Basic ${base64Encode(utf8.encode('${UserSession().authusername}:${UserSession().authpassword}'))}',
         'Content-Type': 'application/json',
       };
